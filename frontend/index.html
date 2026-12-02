@@ -218,6 +218,51 @@
             <p class="text-sm text-muted">Inspect ranked candidates, verify skill evidence, and export PDF reports for hiring teams.</p>
           </div>
         </div>
+
+        <!-- Interactive 3D Layered Architecture Showcase -->
+        <div class="arch-showcase-grid" data-reveal-group>
+          <div class="arch-stage-panel" data-reveal-item>
+            <canvas id="hs-architecture-canvas" aria-label="Interactive 3D matching engine layers"></canvas>
+            <div class="arch-stage-hud">
+              <span class="badge badge-primary">Interactive Stack</span>
+              <span class="badge badge-neutral">4 Compute Layers</span>
+            </div>
+            <div class="arch-stage-hint">
+              Move pointer to inspect 3D layers • Hover or tap a layer to isolate
+            </div>
+          </div>
+
+          <div class="arch-layers-list" data-reveal-item>
+            <button type="button" class="arch-layer-item" data-arch-layer="0">
+              <span class="arch-layer-code">L1</span>
+              <div>
+                <h4>PDF Ingestion &amp; Untrusted-Input Guard</h4>
+                <p>PyMuPDF extracts selectable text, validates size/headers, hashes duplicates, and flags image-only scans cleanly.</p>
+              </div>
+            </button>
+            <button type="button" class="arch-layer-item" data-arch-layer="1">
+              <span class="arch-layer-code">L2</span>
+              <div>
+                <h4>Technical-Term-Preserving NLP</h4>
+                <p>Retains tokens like C++, C#, .NET, Node.js, and Scikit-learn while extracting education, roles, and project evidence.</p>
+              </div>
+            </button>
+            <button type="button" class="arch-layer-item" data-arch-layer="2">
+              <span class="arch-layer-code">L3</span>
+              <div>
+                <h4>TF-IDF Vector &amp; Cosine Similarity Space</h4>
+                <p>Computes deterministic lexical similarity (25% weight) between preprocessed candidate text and job descriptions.</p>
+              </div>
+            </button>
+            <button type="button" class="arch-layer-item" data-arch-layer="3">
+              <span class="arch-layer-code">L4</span>
+              <div>
+                <h4>Explainable Weighted Ranking &amp; PDF Export</h4>
+                <p>Combines Required (60%), Preferred (15%), and TF-IDF (25%) scores into auditable rankings with zero hidden attributes.</p>
+              </div>
+            </button>
+          </div>
+        </div>
       </div>
     </section>
 
