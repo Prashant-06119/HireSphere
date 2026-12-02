@@ -1,5 +1,6 @@
 """Application configuration loaded from environment variables."""
 
+import os
 import secrets
 from functools import lru_cache
 from pathlib import Path
@@ -11,6 +12,14 @@ from pydantic_settings import BaseSettings, SettingsConfigDict
 
 BACKEND_DIR = Path(__file__).resolve().parent.parent
 PROJECT_ROOT = BACKEND_DIR.parent
+IS_VERCEL = bool(os.environ.get("VERCEL") or os.environ.get("VERCEL_ENV"))
+
+_DEFAULT_DB_URL = (
+    "sqlite:////tmp/hiresphere.db"
+    if IS_VERCEL
+    else f"sqlite:///{(BACKEND_DIR / 'resumex.db').as_posix()}"
+)
+_DEFAULT_UPLOAD_DIR = "/tmp/hiresphere_uploads" if IS_VERCEL else str(BACKEND_DIR / "uploads")
 
 
 class Settings(BaseSettings):
@@ -32,12 +41,12 @@ class Settings(BaseSettings):
     JWT_ALGORITHM: str = "HS256"
     ACCESS_TOKEN_EXPIRE_MINUTES: int = 1440
 
-    # Database: SQLite locally, PostgreSQL-compatible SQLAlchemy URL
-    DATABASE_URL: str = f"sqlite:///{(BACKEND_DIR / 'resumex.db').as_posix()}"
+    # Database: SQLite locally (or /tmp on Vercel), PostgreSQL-compatible SQLAlchemy URL
+    DATABASE_URL: str = _DEFAULT_DB_URL
 
     # Uploads
     MAX_UPLOAD_SIZE_MB: int = 10
-    UPLOAD_DIR: str = str(BACKEND_DIR / "uploads")
+    UPLOAD_DIR: str = _DEFAULT_UPLOAD_DIR
 
     # CORS
     CORS_ORIGINS: str = (
@@ -50,12 +59,23 @@ class Settings(BaseSettings):
     WEIGHT_PREFERRED_SKILLS: float = 0.15
     WEIGHT_TFIDF_SIMILARITY: float = 0.25
 
+    @field_validator("DATABASE_URL")
+    @classmethod
+    def normalize_database_url(cls, value: str) -> str:
+        if value.startswith("postgres://"):
+            return "postgresql://" + value[len("postgres://"):]
+        if IS_VERCEL and value.startswith("sqlite:///./"):
+            return "sqlite:////tmp/hiresphere.db"
+        return value
+
     @field_validator("UPLOAD_DIR")
     @classmethod
     def resolve_upload_dir(cls, value: str) -> str:
         path = Path(value)
         if not path.is_absolute():
-            path = BACKEND_DIR / path
+            path = Path("/tmp/hiresphere_uploads") if IS_VERCEL else BACKEND_DIR / path
+        elif IS_VERCEL and not str(path).startswith("/tmp"):
+            path = Path("/tmp/hiresphere_uploads")
         path.mkdir(parents=True, exist_ok=True)
         return str(path.resolve())
 

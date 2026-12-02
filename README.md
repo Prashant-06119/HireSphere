@@ -74,16 +74,28 @@ cd c:\Projects\ResumeX\backend
 .\.venv\Scripts\uvicorn.exe app.main:app --reload --host 127.0.0.1 --port 8000
 ```
 
-4. **Open ResumeX in your browser:**
+4. **Open HireSphere in your browser:**
 
 - Application UI: `http://127.0.0.1:8000/`
 - Interactive API Docs (Swagger): `http://127.0.0.1:8000/docs`
 
 ---
 
+## Deploying to Vercel
+
+This repository includes `vercel.json`, `api/index.py`, and a slim root `requirements.txt` configured for Vercel Python Serverless Functions.
+
+1. Import the GitHub repository in **Vercel** with the **Framework Preset: Other** and **Root Directory: `./`**.
+2. Add Environment Variables in **Vercel Project Settings -> Environment Variables**:
+   - `JWT_SECRET_KEY`: a strong random secret (at least 32 characters).
+   - `DATABASE_URL` *(recommended for persistence)*: a PostgreSQL connection URL (e.g. Neon / Supabase / Vercel Postgres). Without it, SQLite falls back to ephemeral `/tmp/hiresphere.db`.
+3. Deploy — Vercel routes `/` and `/api/*` through `api/index.py`.
+
+---
+
 ## Running Automated Tests
 
 ```powershell
-cd c:\Projects\ResumeX\backend
-.\.venv\Scripts\pytest.exe -v
+cd backend
+.\.venv\Scripts\python.exe -m pytest -v
 ```
