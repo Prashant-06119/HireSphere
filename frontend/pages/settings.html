@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Settings — HireSphere</title>
+  <link rel="stylesheet" href="../css/style.css" />
+  <link rel="stylesheet" href="../css/dashboard.css" />
+  <link rel="stylesheet" href="../css/responsive.css" />
+  <script src="https://unpkg.com/lucide@0.468.0/dist/umd/lucide.min.js" defer></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js" defer></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js" defer></script>
+  <script src="https://unpkg.com/lenis@1.1.18/dist/lenis.min.js" defer></script>
+  <script src="../js/scene3d.js" defer></script>
+  <script src="../js/motion.js" defer></script>
+</head>
+<body data-scene-mode="app">
+  <canvas id="hs-webgl-canvas" aria-hidden="true"></canvas>
+  <div class="hs-grid-overlay" aria-hidden="true"></div>
+  <div id="scrollProgressBar" aria-hidden="true"></div>
+  <div class="app-shell">
+    <aside id="appSidebar" class="sidebar"></aside>
+    <div id="sidebarOverlay" class="sidebar-overlay"></div>
+
+    <div class="main-area">
+      <header id="appTopbar" class="topbar"></header>
+
+      <main class="page-content">
+        <div class="profile-grid">
+          <section class="card">
+            <div class="card-header">
+              <div>
+                <h2 class="card-title">Recruiter Profile</h2>
+                <p class="card-subtitle">Update your account display name</p>
+              </div>
+            </div>
+            <div class="card-body">
+              <form id="profileForm">
+                <div class="form-group">
+                  <label for="settingsName" class="form-label">Full Name</label>
+                  <input type="text" id="settingsName" class="form-control" required minlength="2" />
+                </div>
+                <div class="form-group">
+                  <label for="settingsEmail" class="form-label">Email Address</label>
+                  <input type="email" id="settingsEmail" class="form-control" disabled />
+                </div>
+                <button type="submit" class="btn btn-primary" id="saveProfileBtn">Save Profile</button>
+              </form>
+            </div>
+          </section>
+
+          <section class="card">
+            <div class="card-header">
+              <div>
+                <h2 class="card-title">Security &amp; Password</h2>
+                <p class="card-subtitle">Update your account password</p>
+              </div>
+            </div>
+            <div class="card-body">
+              <form id="passwordForm">
+                <div class="form-group">
+                  <label for="currentPassword" class="form-label">Current Password</label>
+                  <input type="password" id="currentPassword" class="form-control" required />
+                </div>
+                <div class="form-group">
+                  <label for="newPassword" class="form-label">New Password</label>
+                  <input type="password" id="newPassword" class="form-control" required minlength="8" placeholder="Minimum 8 characters" />
+                </div>
+                <button type="submit" class="btn btn-outline" id="changePasswordBtn">Update Password</button>
+              </form>
+            </div>
+          </section>
+        </div>
+
+        <section class="card">
+          <div class="card-header">
+            <div>
+              <h2 class="card-title">Matching Methodology &amp; Responsible AI Policy</h2>
+              <p class="card-subtitle">How HireSphere computes explainable candidate matching indicators</p>
+            </div>
+          </div>
+          <div class="card-body">
+            <ul class="bullet-list">
+              <li><strong>Required Skill Coverage (60%):</strong> Proportion of job-defined required skills detected in the candidate's extracted resume text and skill taxonomy.</li>
+              <li><strong>Preferred Skill Coverage (15%):</strong> Proportion of nice-to-have skills present in the candidate's resume.</li>
+              <li><strong>TF-IDF Cosine Similarity (25%):</strong> Lexical vector overlap between preprocessed job description text and candidate resume text.</li>
+              <li><strong>Fairness &amp; Privacy:</strong> Protected attributes (age, gender, religion, caste, photos, disability) are never extracted or scored. HireSphere provides decision-support metrics only and never automatically accepts or rejects applicants.</li>
+            </ul>
+          </div>
+        </section>
+      </main>
+    </div>
+  </div>
+
+  <div id="toastContainer" class="toast-container"></div>
+  <script src="../js/config.js"></script>
+  <script src="../js/api.js"></script>
+  <script src="../js/components.js"></script>
+  <script src="../js/settings.js"></script>
+</body>
+</html>

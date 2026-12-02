@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Jobs — HireSphere</title>
+  <link rel="stylesheet" href="../css/style.css" />
+  <link rel="stylesheet" href="../css/dashboard.css" />
+  <link rel="stylesheet" href="../css/responsive.css" />
+  <script src="https://unpkg.com/lucide@0.468.0/dist/umd/lucide.min.js" defer></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js" defer></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js" defer></script>
+  <script src="https://unpkg.com/lenis@1.1.18/dist/lenis.min.js" defer></script>
+  <script src="../js/scene3d.js" defer></script>
+  <script src="../js/motion.js" defer></script>
+</head>
+<body data-scene-mode="app">
+  <canvas id="hs-webgl-canvas" aria-hidden="true"></canvas>
+  <div class="hs-grid-overlay" aria-hidden="true"></div>
+  <div id="scrollProgressBar" aria-hidden="true"></div>
+  <div class="app-shell">
+    <aside id="appSidebar" class="sidebar"></aside>
+    <div id="sidebarOverlay" class="sidebar-overlay"></div>
+
+    <div class="main-area">
+      <header id="appTopbar" class="topbar"></header>
+
+      <main class="page-content">
+        <div class="toolbar">
+          <div class="toolbar-filters">
+            <div class="search-input-wrap">
+              <i data-lucide="search" style="width:16px;height:16px;"></i>
+              <input type="text" id="jobSearch" class="form-control" placeholder="Search job title, company, description..." />
+            </div>
+            <input type="text" id="jobLocationFilter" class="form-control" style="width:auto;min-width:170px;" placeholder="Filter location..." />
+            <input type="text" id="jobSkillFilter" class="form-control" style="width:auto;min-width:170px;" placeholder="Filter skill..." />
+          </div>
+          <button type="button" id="openCreateJobBtn" class="btn btn-primary">
+            <i data-lucide="plus" style="width:17px;height:17px;"></i>
+            Create Job Description
+          </button>
+        </div>
+
+        <section id="jobsGridContainer">
+          <div class="loading-state"><div class="spinner"></div><span>Loading jobs...</span></div>
+        </section>
+      </main>
+    </div>
+  </div>
+
+  <!-- Create / Edit Job Modal -->
+  <div id="jobFormModal" class="modal-backdrop hidden">
+    <div class="modal-dialog">
+      <div class="modal-header">
+        <h3 class="modal-title" id="jobModalTitle">Create Job Description</h3>
+        <button type="button" class="btn btn-ghost btn-sm" id="closeJobFormModal"><i data-lucide="x"></i></button>
+      </div>
+      <form id="jobForm">
+        <div class="modal-body">
+          <input type="hidden" id="editingJobId" />
+          <div class="form-grid-2">
+            <div class="form-group">
+              <label for="jobTitle" class="form-label">Job Title *</label>
+              <input type="text" id="jobTitle" class="form-control" placeholder="e.g. Senior Python Backend Engineer" required minlength="2" />
+            </div>
+            <div class="form-group">
+              <label for="jobCompany" class="form-label">Company Name *</label>
+              <input type="text" id="jobCompany" class="form-control" placeholder="e.g. Acme Cloud Corp" required />
+            </div>
+          </div>
+
+          <div class="form-grid-2">
+            <div class="form-group">
+              <label for="jobLocation" class="form-label">Job Location</label>
+              <input type="text" id="jobLocation" class="form-control" placeholder="e.g. Remote / San Francisco, CA" />
+            </div>
+            <div class="form-group">
+              <label for="jobExperience" class="form-label">Minimum Experience (Years)</label>
+              <input type="number" id="jobExperience" class="form-control" min="0" max="50" step="0.5" value="2" />
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label for="jobRequiredSkills" class="form-label">Required Skills (comma-separated)</label>
+            <input type="text" id="jobRequiredSkills" class="form-control" placeholder="Python, FastAPI, SQL, Docker" />
+            <span class="form-hint">Carries 60% weight in the matching indicator.</span>
+          </div>
+
+          <div class="form-group">
+            <label for="jobPreferredSkills" class="form-label">Preferred Skills (comma-separated)</label>
+            <input type="text" id="jobPreferredSkills" class="form-control" placeholder="PostgreSQL, Pytest, AWS, Scikit-learn" />
+            <span class="form-hint">Carries 15% weight in the matching indicator.</span>
+          </div>
+
+          <div class="form-group" style="margin-bottom:0;">
+            <label for="jobDescription" class="form-label">Job Description *</label>
+            <textarea id="jobDescription" class="form-control" placeholder="Describe role responsibilities, technical stack, and qualifications..." required minlength="10"></textarea>
+          </div>
+        </div>
+        <div class="modal-footer">
+          <button type="button" class="btn btn-outline" id="cancelJobFormBtn">Cancel</button>
+          <button type="submit" class="btn btn-primary" id="saveJobBtn">Save Job Description</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Job Detail Modal -->
+  <div id="jobDetailModal" class="modal-backdrop hidden">
+    <div class="modal-dialog">
+      <div class="modal-header">
+        <h3 class="modal-title" id="jobDetailTitle">Job Details</h3>
+        <button type="button" class="btn btn-ghost btn-sm" id="closeJobDetailModal"><i data-lucide="x"></i></button>
+      </div>
+      <div class="modal-body" id="jobDetailBody"></div>
+      <div class="modal-footer">
+        <button type="button" class="btn btn-outline" id="downloadJobReportBtn">
+          <i data-lucide="file-down" style="width:16px;height:16px;"></i>
+          Download Job Report PDF
+        </button>
+        <a href="matching.html" id="goMatchJobBtn" class="btn btn-primary">Match Candidates</a>
+      </div>
+    </div>
+  </div>
+
+  <div id="toastContainer" class="toast-container"></div>
+  <script src="../js/config.js"></script>
+  <script src="../js/api.js"></script>
+  <script src="../js/components.js"></script>
+  <script src="../js/jobs.js"></script>
+</body>
+</html>

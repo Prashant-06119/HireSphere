@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Resumes — HireSphere</title>
+  <link rel="stylesheet" href="../css/style.css" />
+  <link rel="stylesheet" href="../css/dashboard.css" />
+  <link rel="stylesheet" href="../css/responsive.css" />
+  <script src="https://unpkg.com/lucide@0.468.0/dist/umd/lucide.min.js" defer></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js" defer></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js" defer></script>
+  <script src="https://unpkg.com/lenis@1.1.18/dist/lenis.min.js" defer></script>
+  <script src="../js/scene3d.js" defer></script>
+  <script src="../js/motion.js" defer></script>
+</head>
+<body data-scene-mode="app">
+  <canvas id="hs-webgl-canvas" aria-hidden="true"></canvas>
+  <div class="hs-grid-overlay" aria-hidden="true"></div>
+  <div id="scrollProgressBar" aria-hidden="true"></div>
+  <div class="app-shell">
+    <aside id="appSidebar" class="sidebar"></aside>
+    <div id="sidebarOverlay" class="sidebar-overlay"></div>
+
+    <div class="main-area">
+      <header id="appTopbar" class="topbar"></header>
+
+      <main class="page-content">
+        <!-- Upload Section -->
+        <section class="card" style="margin-bottom:22px;">
+          <div class="card-header">
+            <div>
+              <h2 class="card-title">Upload Candidate Resumes (PDF)</h2>
+              <p class="card-subtitle">Upload single or multiple PDF resumes for automated text &amp; skill extraction</p>
+            </div>
+            <span class="badge badge-neutral">Max 10 MB / PDF</span>
+          </div>
+          <div class="card-body">
+            <div id="dropzone" class="upload-dropzone" tabindex="0" role="button" aria-label="Upload PDF Resumes">
+              <div class="upload-icon-wrap"><i data-lucide="upload-cloud"></i></div>
+              <h3 style="font-size:1.05rem;margin-bottom:6px;">Drag &amp; drop PDF files here</h3>
+              <p class="text-sm text-muted" style="margin-bottom:16px;">Select one or multiple PDF resumes. Scanned image-only PDFs will be flagged cleanly without fabricating data.</p>
+              <button type="button" id="browseFilesBtn" class="btn btn-primary">
+                <i data-lucide="folder-open" style="width:16px;height:16px;"></i>
+                Browse PDF Files
+              </button>
+              <input type="file" id="resumeFileInput" accept=".pdf,application/pdf" multiple class="hidden" />
+            </div>
+
+            <div id="uploadProgressWrap" class="hidden" style="margin-top:16px;">
+              <div style="display:flex;justify-content:space-between;font-size:0.84rem;margin-bottom:6px;">
+                <span id="uploadProgressLabel">Uploading and parsing resumes...</span>
+                <span id="uploadProgressPct">0%</span>
+              </div>
+              <div class="progress-bar-track">
+                <div id="uploadProgressBar" class="progress-bar-fill" style="width:0%;"></div>
+              </div>
+            </div>
+
+            <div id="uploadResultsWrap" class="hidden" style="margin-top:16px;"></div>
+          </div>
+        </section>
+
+        <!-- Resume List Table -->
+        <section class="card">
+          <div class="card-header">
+            <div>
+              <h2 class="card-title">Uploaded Resumes</h2>
+              <p class="card-subtitle" id="resumeCountText">Manage parsed resumes and extracted technical skills</p>
+            </div>
+          </div>
+          <div class="card-body" style="padding-bottom:8px;">
+            <div class="toolbar">
+              <div class="toolbar-filters">
+                <div class="search-input-wrap">
+                  <i data-lucide="search" style="width:16px;height:16px;"></i>
+                  <input type="text" id="resumeSearch" class="form-control" placeholder="Search candidate, file, or skill..." />
+                </div>
+                <select id="resumeStatusFilter" class="form-control" style="width:auto;min-width:170px;">
+                  <option value="">All Statuses</option>
+                  <option value="processed">Processed</option>
+                  <option value="scanned_unsupported">Scanned (Unsupported)</option>
+                  <option value="empty">Empty</option>
+                </select>
+                <input type="text" id="resumeSkillFilter" class="form-control" style="width:auto;min-width:170px;" placeholder="Filter by skill (e.g. Python)" />
+              </div>
+              <button type="button" id="refreshResumesBtn" class="btn btn-outline btn-sm">
+                <i data-lucide="refresh-cw" style="width:15px;height:15px;"></i>
+                Refresh
+              </button>
+            </div>
+          </div>
+
+          <div class="table-wrap" id="resumesTableWrap">
+            <div class="loading-state"><div class="spinner"></div><span>Loading resumes...</span></div>
+          </div>
+        </section>
+      </main>
+    </div>
+  </div>
+
+  <!-- Resume Preview Modal -->
+  <div id="resumeModal" class="modal-backdrop hidden">
+    <div class="modal-dialog">
+      <div class="modal-header">
+        <h3 class="modal-title" id="resumeModalTitle">Candidate Preview</h3>
+        <button type="button" class="btn btn-ghost btn-sm" id="closeResumeModal"><i data-lucide="x"></i></button>
+      </div>
+      <div class="modal-body" id="resumeModalBody"></div>
+      <div class="modal-footer">
+        <button type="button" class="btn btn-outline" id="downloadResumePdfBtn">
+          <i data-lucide="download" style="width:16px;height:16px;"></i>
+          Download Original PDF
+        </button>
+        <button type="button" class="btn btn-primary" id="closeResumeModalFooter">Close</button>
+      </div>
+    </div>
+  </div>
+
+  <div id="toastContainer" class="toast-container"></div>
+  <script src="../js/config.js"></script>
+  <script src="../js/api.js"></script>
+  <script src="../js/components.js"></script>
+  <script src="../js/resumes.js"></script>
+</body>
+</html>

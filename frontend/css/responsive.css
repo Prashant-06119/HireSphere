@@ -1,0 +1,150 @@
+/* Responsive Breakpoints — Desktop, Tablet, and All Mobile Devices */
+
+@media (max-width: 1120px) {
+  .kpi-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .dashboard-split,
+  .matching-setup-grid,
+  .profile-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .features-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .steps-grid,
+  .tech-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 960px) {
+  .sidebar {
+    transform: translateX(-100%);
+  }
+  .sidebar.open {
+    transform: translateX(0);
+  }
+  .sidebar-overlay.open {
+    display: block;
+  }
+  .main-area {
+    margin-left: 0;
+  }
+  .mobile-menu-btn {
+    display: inline-flex;
+  }
+  .hero-grid,
+  .auth-wrapper {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .auth-brand-panel {
+    display: none;
+  }
+  .auth-mobile-brand {
+    display: flex;
+  }
+  .charts-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+@media (max-width: 860px) {
+  .landing-links,
+  .landing-actions {
+    display: none;
+  }
+  .landing-menu-toggle {
+    display: inline-flex;
+  }
+  .footer-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+@media (max-width: 720px) {
+  .hero-section {
+    min-height: auto;
+    padding: 44px 0 60px;
+  }
+  .section-block {
+    padding: 64px 0;
+  }
+  .kpi-grid,
+  .features-grid,
+  .steps-grid,
+  .tech-grid,
+  .form-grid-2 {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .preview-kpi-row {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .preview-match-row {
+    flex-wrap: wrap;
+  }
+  .topbar {
+    padding: 12px 16px;
+  }
+  .page-content {
+    padding: 18px 16px 36px;
+  }
+  .toolbar {
+    flex-direction: column;
+    align-items: stretch;
+  }
+  .toolbar-filters {
+    flex-direction: column;
+    align-items: stretch;
+  }
+  .search-input-wrap {
+    max-width: none;
+    min-width: 0;
+    width: 100%;
+  }
+  .filter-control,
+  .toolbar-filters .form-control {
+    width: 100% !important;
+    min-width: 0 !important;
+  }
+  .jobs-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .card-header {
+    padding: 16px 18px;
+  }
+  .card-body {
+    padding: 18px;
+  }
+  .modal-header,
+  .modal-body,
+  .modal-footer {
+    padding-left: 18px;
+    padding-right: 18px;
+  }
+}
+
+@media (max-width: 480px) {
+  .container {
+    padding: 0 16px;
+  }
+  .hero-title {
+    font-size: 2rem;
+  }
+  .hero-cta .btn {
+    width: 100%;
+  }
+  .auth-form-panel {
+    padding: 24px 16px;
+  }
+  .auth-card {
+    padding: 24px 20px;
+  }
+  .footer-links-cols {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .topbar-actions {
+    width: 100%;
+    justify-content: flex-end;
+  }
+}

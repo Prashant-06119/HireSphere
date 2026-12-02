@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Candidate Matching — HireSphere</title>
+  <link rel="stylesheet" href="../css/style.css" />
+  <link rel="stylesheet" href="../css/dashboard.css" />
+  <link rel="stylesheet" href="../css/responsive.css" />
+  <script src="https://unpkg.com/lucide@0.468.0/dist/umd/lucide.min.js" defer></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js" defer></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js" defer></script>
+  <script src="https://unpkg.com/lenis@1.1.18/dist/lenis.min.js" defer></script>
+  <script src="../js/scene3d.js" defer></script>
+  <script src="../js/motion.js" defer></script>
+</head>
+<body data-scene-mode="app">
+  <canvas id="hs-webgl-canvas" aria-hidden="true"></canvas>
+  <div class="hs-grid-overlay" aria-hidden="true"></div>
+  <div id="scrollProgressBar" aria-hidden="true"></div>
+  <div class="app-shell">
+    <aside id="appSidebar" class="sidebar"></aside>
+    <div id="sidebarOverlay" class="sidebar-overlay"></div>
+
+    <div class="main-area">
+      <header id="appTopbar" class="topbar"></header>
+
+      <main class="page-content">
+        <!-- Decision Support Notice -->
+        <div class="alert alert-info" style="margin-bottom:20px;">
+          <i data-lucide="info" style="width:18px;height:18px;flex-shrink:0;margin-top:2px;"></i>
+          <div>
+            <strong>Explainable Matching Formula:</strong>
+            Combined Score = <code>60% Required Skill Coverage</code> + <code>15% Preferred Skill Coverage</code> + <code>25% TF-IDF Cosine Similarity</code>.
+            Scores are decision-support matching indicators only—never automated hiring decisions or employment probabilities.
+          </div>
+        </div>
+
+        <!-- Step 1 & 2: Select Job & Resumes -->
+        <section class="matching-setup-grid">
+          <div class="card">
+            <div class="card-header">
+              <div>
+                <h2 class="card-title">1. Select Job Description</h2>
+                <p class="card-subtitle">Choose a role to evaluate candidates against</p>
+              </div>
+              <a href="jobs.html" class="btn btn-ghost btn-sm">Manage Jobs</a>
+            </div>
+            <div class="card-body">
+              <div class="form-group">
+                <label for="matchJobSelect" class="form-label">Target Job</label>
+                <select id="matchJobSelect" class="form-control">
+                  <option value="">Loading jobs...</option>
+                </select>
+              </div>
+              <div id="selectedJobSummary" class="text-sm text-muted">
+                Select a job to inspect required and preferred skills.
+              </div>
+            </div>
+          </div>
+
+          <div class="card">
+            <div class="card-header">
+              <div>
+                <h2 class="card-title">2. Select Candidate Resumes</h2>
+                <p class="card-subtitle">Select one or multiple processed resumes</p>
+              </div>
+              <div style="display:flex;gap:8px;">
+                <button type="button" id="selectAllResumesBtn" class="btn btn-outline btn-sm">Select All</button>
+                <button type="button" id="clearResumesBtn" class="btn btn-ghost btn-sm">Clear</button>
+              </div>
+            </div>
+            <div class="card-body">
+              <div id="resumeSelectList" class="resume-select-list">
+                <div class="loading-state"><div class="spinner"></div><span>Loading resumes...</span></div>
+              </div>
+              <div style="display:flex;justify-content:space-between;align-items:center;margin-top:16px;gap:12px;flex-wrap:wrap;">
+                <span class="text-sm text-muted" id="selectedResumeCount">0 resumes selected</span>
+                <button type="button" id="analyzeBtn" class="btn btn-primary">
+                  <i data-lucide="sparkles" style="width:17px;height:17px;"></i>
+                  Analyze Candidates
+                </button>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- Ranked Results -->
+        <section class="card">
+          <div class="card-header">
+            <div>
+              <h2 class="card-title">Ranked Matching Results</h2>
+              <p class="card-subtitle" id="resultsSubtitle">Select a job to view or run candidate analyses</p>
+            </div>
+            <button type="button" id="downloadJobShortlistBtn" class="btn btn-outline btn-sm" disabled>
+              <i data-lucide="file-down" style="width:16px;height:16px;"></i>
+              Export Job Report PDF
+            </button>
+          </div>
+
+          <div class="card-body" style="padding-bottom:8px;">
+            <div class="toolbar">
+              <div class="toolbar-filters">
+                <div class="search-input-wrap">
+                  <i data-lucide="search" style="width:16px;height:16px;"></i>
+                  <input type="text" id="matchNameFilter" class="form-control" placeholder="Filter by candidate name..." />
+                </div>
+                <input type="text" id="matchSkillFilter" class="form-control" style="width:auto;min-width:170px;" placeholder="Filter by skill..." />
+                <select id="matchScoreFilter" class="form-control" style="width:auto;min-width:180px;">
+                  <option value="">All Matching Scores</option>
+                  <option value="80">80%+ Strong Match</option>
+                  <option value="60">60%+ Moderate Match</option>
+                  <option value="40">40%+ Fair Match</option>
+                </select>
+              </div>
+            </div>
+          </div>
+
+          <div class="table-wrap" id="matchingResultsWrap">
+            <div class="empty-state">
+              <div class="empty-state-icon"><i data-lucide="git-compare"></i></div>
+              <h3>No matching results loaded</h3>
+              <p>Choose a job above and click Analyze Candidates to compute TF-IDF similarity and skill coverage.</p>
+            </div>
+          </div>
+        </section>
+      </main>
+    </div>
+  </div>
+
+  <div id="toastContainer" class="toast-container"></div>
+  <script src="../js/config.js"></script>
+  <script src="../js/api.js"></script>
+  <script src="../js/components.js"></script>
+  <script src="../js/matching.js"></script>
+</body>
+</html>

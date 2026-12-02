@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Register — HireSphere</title>
+  <link rel="stylesheet" href="../css/style.css" />
+  <link rel="stylesheet" href="../css/auth.css" />
+  <link rel="stylesheet" href="../css/responsive.css" />
+  <script src="https://unpkg.com/lucide@0.468.0/dist/umd/lucide.min.js" defer></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js" defer></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js" defer></script>
+  <script src="../js/scene3d.js" defer></script>
+  <script src="../js/motion.js" defer></script>
+</head>
+<body data-scene-mode="auth">
+  <div class="auth-wrapper">
+    <aside class="auth-brand-panel">
+      <canvas id="hs-webgl-canvas" aria-hidden="true"></canvas>
+
+      <a href="/" class="brand-logo">
+        <span class="brand-mark">HS</span>
+        <span>HireSphere</span>
+      </a>
+
+      <div class="auth-highlight">
+        <h1>Start Evaluating Candidates With Full Clarity.</h1>
+        <p>Create your recruiter account to upload resumes, build structured job profiles, and generate explainable matching reports.</p>
+        <ul class="auth-checklist">
+          <li><i data-lucide="check-circle-2" style="width:18px;height:18px;"></i> Upload single or multiple PDF resumes</li>
+          <li><i data-lucide="check-circle-2" style="width:18px;height:18px;"></i> Configurable TF-IDF &amp; skill matching engine</li>
+          <li><i data-lucide="check-circle-2" style="width:18px;height:18px;"></i> Interactive recruitment analytics dashboard</li>
+        </ul>
+      </div>
+
+      <p class="text-xs" style="color:var(--text-muted);">Protected by Argon2 hashing &amp; JWT sessions</p>
+    </aside>
+
+    <main class="auth-form-panel">
+      <div class="auth-mobile-brand">
+        <a href="/" class="brand-logo">
+          <span class="brand-mark">HS</span>
+          <span>HireSphere</span>
+        </a>
+        <a href="/" class="btn btn-ghost btn-sm">Home</a>
+      </div>
+
+      <div class="auth-card">
+        <div class="auth-card-header">
+          <h2>Create your account</h2>
+          <p>Set up your HireSphere recruiter workspace</p>
+        </div>
+
+        <div id="authError" class="alert alert-danger hidden" style="margin-bottom:16px;"></div>
+
+        <form id="registerForm" novalidate>
+          <div class="form-group">
+            <label for="fullName" class="form-label">Full Name</label>
+            <input type="text" id="fullName" class="form-control" placeholder="Alex Morgan" required minlength="2" autocomplete="name" />
+          </div>
+
+          <div class="form-group">
+            <label for="email" class="form-label">Work Email</label>
+            <input type="email" id="email" class="form-control" placeholder="alex@company.com" required autocomplete="email" />
+          </div>
+
+          <div class="form-group">
+            <label for="password" class="form-label">Password</label>
+            <div class="password-field">
+              <input type="password" id="password" class="form-control" placeholder="Minimum 8 characters" required minlength="8" autocomplete="new-password" />
+              <button type="button" class="password-toggle" data-toggle-password="password" aria-label="Toggle password visibility">
+                <i data-lucide="eye" style="width:18px;height:18px;"></i>
+              </button>
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label for="confirmPassword" class="form-label">Confirm Password</label>
+            <div class="password-field">
+              <input type="password" id="confirmPassword" class="form-control" placeholder="Re-enter your password" required minlength="8" autocomplete="new-password" />
+              <button type="button" class="password-toggle" data-toggle-password="confirmPassword" aria-label="Toggle confirm password visibility">
+                <i data-lucide="eye" style="width:18px;height:18px;"></i>
+              </button>
+            </div>
+          </div>
+
+          <button type="submit" id="registerBtn" class="btn btn-primary" style="width:100%;">
+            Create Account
+          </button>
+        </form>
+
+        <div class="auth-footer">
+          Already have an account? <a href="login.html">Sign in</a>
+        </div>
+      </div>
+    </main>
+  </div>
+
+  <div id="toastContainer" class="toast-container"></div>
+  <script src="../js/config.js"></script>
+  <script src="../js/api.js"></script>
+  <script src="../js/components.js"></script>
+  <script src="../js/auth.js"></script>
+</body>
+</html>

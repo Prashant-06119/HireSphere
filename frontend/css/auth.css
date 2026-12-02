@@ -1,0 +1,177 @@
+/* Authentication Pages Layout — Clean Split Architecture */
+
+.auth-wrapper {
+  min-height: 100vh;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  background: var(--bg-app);
+}
+
+.auth-brand-panel {
+  position: relative;
+  overflow: hidden;
+  background: #0c0c10;
+  border-right: 1px solid var(--border);
+  color: var(--text-main);
+  padding: 48px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+}
+
+/* Confine the 3D canvas strictly to the left brand panel */
+.auth-brand-panel #hs-webgl-canvas {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  z-index: 0;
+  pointer-events: none;
+}
+
+.auth-brand-panel > :not(#hs-webgl-canvas) {
+  position: relative;
+  z-index: 1;
+}
+
+.auth-highlight {
+  max-width: 440px;
+}
+
+.auth-highlight h1 {
+  font-size: 2.15rem;
+  font-weight: 700;
+  line-height: 1.16;
+  letter-spacing: -0.03em;
+  margin-bottom: 16px;
+}
+
+.auth-highlight p {
+  color: var(--text-secondary);
+  font-size: 0.98rem;
+  margin-bottom: 26px;
+}
+
+.auth-checklist {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  font-size: 0.91rem;
+  color: #d4d4d8;
+}
+
+.auth-checklist li {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.auth-checklist i {
+  color: var(--primary);
+  flex-shrink: 0;
+}
+
+.auth-form-panel {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 36px 24px;
+  background: var(--bg-app);
+}
+
+.auth-mobile-brand {
+  display: none;
+  width: 100%;
+  max-width: 430px;
+  margin-bottom: 20px;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.auth-card {
+  width: 100%;
+  max-width: 430px;
+  background: #111115;
+  border: 1px solid var(--border-strong);
+  border-radius: var(--radius-lg);
+  padding: 34px;
+  box-shadow: var(--shadow-lg);
+}
+
+.auth-card-header {
+  margin-bottom: 24px;
+}
+
+.auth-card-header h2 {
+  font-size: 1.55rem;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  margin-bottom: 6px;
+}
+
+.auth-card-header p {
+  font-size: 0.9rem;
+  color: var(--text-secondary);
+}
+
+.password-field {
+  position: relative;
+}
+
+.password-field .form-control {
+  padding-right: 44px;
+}
+
+.password-toggle {
+  position: absolute;
+  right: 10px;
+  top: 50%;
+  transform: translateY(-50%);
+  background: transparent;
+  border: none;
+  color: var(--text-secondary);
+  cursor: pointer;
+  padding: 4px;
+  display: flex;
+  align-items: center;
+}
+
+.password-toggle:hover {
+  color: var(--text-main);
+}
+
+.auth-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-bottom: 20px;
+  font-size: 0.875rem;
+}
+
+.checkbox-label {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  cursor: pointer;
+  color: var(--text-secondary);
+}
+
+.auth-footer {
+  margin-top: 22px;
+  text-align: center;
+  font-size: 0.88rem;
+  color: var(--text-secondary);
+}
+
+.auth-footer a {
+  color: #93c5fd;
+  font-weight: 600;
+}
+
+.auth-footer a:hover {
+  text-decoration: underline;
+}

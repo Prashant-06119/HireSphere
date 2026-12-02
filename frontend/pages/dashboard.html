@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Dashboard — HireSphere</title>
+  <link rel="stylesheet" href="../css/style.css" />
+  <link rel="stylesheet" href="../css/dashboard.css" />
+  <link rel="stylesheet" href="../css/responsive.css" />
+  <script src="https://unpkg.com/lucide@0.468.0/dist/umd/lucide.min.js" defer></script>
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.7/dist/chart.umd.min.js" defer></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js" defer></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js" defer></script>
+  <script src="https://unpkg.com/lenis@1.1.18/dist/lenis.min.js" defer></script>
+  <script src="../js/scene3d.js" defer></script>
+  <script src="../js/motion.js" defer></script>
+</head>
+<body data-scene-mode="app">
+  <canvas id="hs-webgl-canvas" aria-hidden="true"></canvas>
+  <div class="hs-grid-overlay" aria-hidden="true"></div>
+  <div id="scrollProgressBar" aria-hidden="true"></div>
+  <div class="app-shell">
+    <aside id="appSidebar" class="sidebar"></aside>
+    <div id="sidebarOverlay" class="sidebar-overlay"></div>
+
+    <div class="main-area">
+      <header id="appTopbar" class="topbar"></header>
+
+      <main class="page-content">
+        <!-- KPI Cards -->
+        <section class="kpi-grid">
+          <div class="kpi-card">
+            <div>
+              <div class="kpi-label">Total Resumes</div>
+              <div class="kpi-value" id="kpiTotalResumes">—</div>
+              <div class="kpi-sub" id="kpiProcessedSub">Loading...</div>
+            </div>
+            <div class="kpi-icon purple"><i data-lucide="file-text"></i></div>
+          </div>
+
+          <div class="kpi-card">
+            <div>
+              <div class="kpi-label">Total Jobs</div>
+              <div class="kpi-value" id="kpiTotalJobs">—</div>
+              <div class="kpi-sub">Active job profiles</div>
+            </div>
+            <div class="kpi-icon blue"><i data-lucide="briefcase"></i></div>
+          </div>
+
+          <div class="kpi-card">
+            <div>
+              <div class="kpi-label">Candidates Analyzed</div>
+              <div class="kpi-value" id="kpiAnalyzed">—</div>
+              <div class="kpi-sub">Resume-job evaluations</div>
+            </div>
+            <div class="kpi-icon green"><i data-lucide="users"></i></div>
+          </div>
+
+          <div class="kpi-card">
+            <div>
+              <div class="kpi-label">Average Matching Score</div>
+              <div class="kpi-value" id="kpiAvgScore">—</div>
+              <div class="kpi-sub">Decision-support indicator</div>
+            </div>
+            <div class="kpi-icon amber"><i data-lucide="gauge"></i></div>
+          </div>
+        </section>
+
+        <!-- Charts -->
+        <section class="charts-grid">
+          <div class="card">
+            <div class="card-header">
+              <div>
+                <h2 class="card-title">Candidate Matching Distribution</h2>
+                <p class="card-subtitle">Score spread across analyzed candidates</p>
+              </div>
+            </div>
+            <div class="card-body">
+              <div class="chart-box"><canvas id="chartMatchDist"></canvas></div>
+            </div>
+          </div>
+
+          <div class="card">
+            <div class="card-header">
+              <div>
+                <h2 class="card-title">Most Common Skills</h2>
+                <p class="card-subtitle">Top extracted skills across uploaded resumes</p>
+              </div>
+            </div>
+            <div class="card-body">
+              <div class="chart-box"><canvas id="chartTopSkills"></canvas></div>
+            </div>
+          </div>
+
+          <div class="card">
+            <div class="card-header">
+              <div>
+                <h2 class="card-title">Resume Upload Activity</h2>
+                <p class="card-subtitle">Daily resume ingestion volume</p>
+              </div>
+            </div>
+            <div class="card-body">
+              <div class="chart-box"><canvas id="chartUploadActivity"></canvas></div>
+            </div>
+          </div>
+
+          <div class="card">
+            <div class="card-header">
+              <div>
+                <h2 class="card-title">Job-Wise Candidate Distribution</h2>
+                <p class="card-subtitle">Analyzed candidates per job description</p>
+              </div>
+            </div>
+            <div class="card-body">
+              <div class="chart-box"><canvas id="chartJobDist"></canvas></div>
+            </div>
+          </div>
+        </section>
+
+        <!-- Top Matching Candidates & Recent Activity -->
+        <section class="dashboard-split">
+          <div class="card">
+            <div class="card-header">
+              <div>
+                <h2 class="card-title">Top Matching Candidates</h2>
+                <p class="card-subtitle">Highest matching indicators across your open roles</p>
+              </div>
+              <a href="matching.html" class="btn btn-outline btn-sm">Open Matching</a>
+            </div>
+            <div class="table-wrap" id="topCandidatesContainer">
+              <div class="loading-state"><div class="spinner"></div><span>Loading candidates...</span></div>
+            </div>
+          </div>
+
+          <div class="card">
+            <div class="card-header">
+              <div>
+                <h2 class="card-title">Recent Activity</h2>
+                <p class="card-subtitle">Latest resumes, jobs, and analyses</p>
+              </div>
+              <div class="tab-group" id="activityTabs">
+                <button type="button" class="tab-btn active" data-tab="resumes">Resumes</button>
+                <button type="button" class="tab-btn" data-tab="jobs">Jobs</button>
+                <button type="button" class="tab-btn" data-tab="analyses">Analyses</button>
+              </div>
+            </div>
+            <div class="card-body" id="recentActivityContainer">
+              <div class="loading-state"><div class="spinner"></div><span>Loading activity...</span></div>
+            </div>
+          </div>
+        </section>
+      </main>
+    </div>
+  </div>
+
+  <div id="toastContainer" class="toast-container"></div>
+  <script src="../js/config.js"></script>
+  <script src="../js/api.js"></script>
+  <script src="../js/components.js"></script>
+  <script src="../js/dashboard.js"></script>
+</body>
+</html>

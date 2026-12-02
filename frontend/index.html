@@ -1,0 +1,299 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>HireSphere — Smart Candidate Matching &amp; Explainable Resume Analytics</title>
+  <link rel="stylesheet" href="css/style.css" />
+  <link rel="stylesheet" href="css/responsive.css" />
+  <script src="https://unpkg.com/lucide@0.468.0/dist/umd/lucide.min.js" defer></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js" defer></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js" defer></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js" defer></script>
+  <script src="https://unpkg.com/lenis@1.1.18/dist/lenis.min.js" defer></script>
+  <script src="js/scene3d.js" defer></script>
+  <script src="js/motion.js" defer></script>
+</head>
+<body data-scene-mode="landing">
+  <canvas id="hs-webgl-canvas" aria-hidden="true"></canvas>
+  <div class="hs-grid-overlay" aria-hidden="true"></div>
+  <div id="scrollProgressBar" aria-hidden="true"></div>
+
+  <!-- Navigation -->
+  <header class="landing-nav">
+    <div class="container landing-nav-inner">
+      <a href="/" class="brand-logo">
+        <span class="brand-mark">HS</span>
+        <span>HireSphere</span>
+      </a>
+
+      <nav class="landing-links" aria-label="Primary Navigation">
+        <a href="#home">Home</a>
+        <a href="#features">Capabilities</a>
+        <a href="#how-it-works">Pipeline</a>
+        <a href="#about">Architecture</a>
+      </nav>
+
+      <div class="landing-actions">
+        <a href="pages/login.html" class="btn btn-ghost">Login</a>
+        <a href="pages/register.html" class="btn btn-primary">Get Started</a>
+      </div>
+
+      <button
+        type="button"
+        id="landingMenuToggle"
+        class="landing-menu-toggle"
+        aria-label="Toggle navigation menu"
+        aria-expanded="false"
+      >
+        <i data-lucide="menu" style="width:20px;height:20px;"></i>
+      </button>
+    </div>
+
+    <div id="landingMobileMenu" class="landing-mobile-menu">
+      <a href="#home">Home</a>
+      <a href="#features">Capabilities</a>
+      <a href="#how-it-works">Pipeline</a>
+      <a href="#about">Architecture</a>
+      <div class="landing-mobile-actions">
+        <a href="pages/login.html" class="btn btn-outline">Login</a>
+        <a href="pages/register.html" class="btn btn-primary">Get Started</a>
+      </div>
+    </div>
+  </header>
+
+  <!-- Hero Section -->
+  <main id="home">
+    <section class="hero-section">
+      <div class="container hero-grid">
+        <div>
+          <span class="hero-eyebrow hero-stagger">
+            <i data-lucide="layers" style="width:14px;height:14px;"></i>
+            Explainable Recruitment Decision Support
+          </span>
+          <h1 class="hero-title hero-stagger">
+            Evidence-First Hiring. <span class="accent">Built for Clarity.</span>
+          </h1>
+          <p class="hero-subtitle hero-stagger">
+            Parse multi-PDF resumes, extract structured technical skills, and rank candidates against job requirements with auditable TF-IDF and skill-coverage breakdowns.
+          </p>
+          <div class="hero-cta hero-stagger">
+            <a href="pages/register.html" class="btn btn-primary btn-lg">
+              Get Started
+              <i data-lucide="arrow-right" style="width:18px;height:18px;"></i>
+            </a>
+            <a href="#features" class="btn btn-outline btn-lg">Explore Capabilities</a>
+          </div>
+          <div class="hero-trust hero-stagger">
+            <span><i data-lucide="shield-check" style="width:16px;height:16px;color:var(--success);"></i> Human-in-the-loop scoring</span>
+            <span><i data-lucide="file-text" style="width:16px;height:16px;color:var(--primary);"></i> Multi-PDF NLP parsing</span>
+            <span><i data-lucide="bar-chart-2" style="width:16px;height:16px;color:var(--secondary);"></i> Transparent breakdowns</span>
+          </div>
+        </div>
+
+        <!-- Dashboard Preview -->
+        <div class="preview-window" aria-label="HireSphere Dashboard Preview">
+          <div class="preview-topbar">
+            <div class="preview-dots"><i></i><i></i><i></i></div>
+            <span class="preview-topbar-label">HireSphere • Candidate Match Matrix</span>
+            <span class="badge badge-primary">Live Analytics</span>
+          </div>
+          <div class="preview-content">
+            <div class="preview-kpi-row">
+              <div class="preview-kpi">
+                <span>Resumes Parsed</span>
+                <strong>PDF + NLP</strong>
+              </div>
+              <div class="preview-kpi">
+                <span>TF-IDF Engine</span>
+                <strong>Cosine Sim</strong>
+              </div>
+              <div class="preview-kpi">
+                <span>Skill Weights</span>
+                <strong>60 / 15 / 25</strong>
+              </div>
+            </div>
+            <div class="preview-match-card">
+              <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;">
+                <strong style="font-size:0.88rem;">Explainable Ranking Preview</strong>
+                <span class="badge badge-secondary">Decision Support</span>
+              </div>
+              <div class="preview-match-row">
+                <div>
+                  <div class="fw-600">Rank #1 • Senior Backend Engineer</div>
+                  <div class="text-xs text-muted">Required &amp; Preferred Skill Coverage + TF-IDF</div>
+                </div>
+                <span class="badge badge-success">Matched Skills</span>
+              </div>
+              <div class="preview-match-row">
+                <div>
+                  <div class="fw-600">Skill Gap &amp; Missing Requirements</div>
+                  <div class="text-xs text-muted">Clear visibility into missing required skills</div>
+                </div>
+                <span class="badge badge-warning">Gap Audit</span>
+              </div>
+              <div class="preview-match-row">
+                <div>
+                  <div class="fw-600">Downloadable PDF Candidate Report</div>
+                  <div class="text-xs text-muted">Full formula, components &amp; limitations</div>
+                </div>
+                <span class="badge badge-primary">Export PDF</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Features Section -->
+    <section id="features" class="section-block alt">
+      <div class="container">
+        <div class="section-head">
+          <span class="section-kicker">Core Capabilities</span>
+          <h2>Built for Transparent, Evidence-Based Recruiting</h2>
+          <p>Every workflow in HireSphere surfaces verifiable technical skills and explainable matching indicators—never opaque automated rejections.</p>
+        </div>
+        <div class="features-grid" data-reveal-group>
+          <article class="feature-card" data-reveal-item>
+            <div class="feature-icon"><i data-lucide="upload-cloud"></i></div>
+            <h3>Multi-PDF Resume Ingestion</h3>
+            <p>Drag-and-drop batch PDF uploads powered by PyMuPDF extraction, SHA-256 deduplication, and explicit scanned/empty PDF detection.</p>
+          </article>
+          <article class="feature-card" data-reveal-item>
+            <div class="feature-icon"><i data-lucide="cpu"></i></div>
+            <h3>Technical NLP &amp; Skill Extraction</h3>
+            <p>Preserves programming tokens like C++, C#, .NET, Node.js, and Scikit-learn while extracting contact info, education, experience, and projects.</p>
+          </article>
+          <article class="feature-card" data-reveal-item>
+            <div class="feature-icon"><i data-lucide="git-compare"></i></div>
+            <h3>Hybrid ML Matching Engine</h3>
+            <p>Combines Required Skill Coverage (60%), Preferred Skill Coverage (15%), and TF-IDF Cosine Similarity (25%) for auditable rankings.</p>
+          </article>
+          <article class="feature-card" data-reveal-item>
+            <div class="feature-icon"><i data-lucide="list-checks"></i></div>
+            <h3>Matched &amp; Missing Skill Audits</h3>
+            <p>Inspect exactly which required and preferred skills each candidate demonstrates and where gaps exist before interviews.</p>
+          </article>
+          <article class="feature-card" data-reveal-item>
+            <div class="feature-icon"><i data-lucide="bar-chart-3"></i></div>
+            <h3>Interactive Recruitment Analytics</h3>
+            <p>Explore score histograms, top technical skills, upload trends, and job-level pipelines with interactive Chart.js dashboards.</p>
+          </article>
+          <article class="feature-card" data-reveal-item>
+            <div class="feature-icon"><i data-lucide="file-down"></i></div>
+            <h3>Audit-Ready PDF Reports</h3>
+            <p>Export structured candidate profiles and ranked job shortlists complete with score formulas and responsible-AI limitations.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- How It Works -->
+    <section id="how-it-works" class="section-block">
+      <div class="container">
+        <div class="section-head">
+          <span class="section-kicker">Workflow Pipeline</span>
+          <h2>How HireSphere Works</h2>
+          <p>From raw PDF resumes to explainable candidate rankings in four transparent steps.</p>
+        </div>
+        <div class="steps-grid" data-reveal-group>
+          <div class="step-card" data-reveal-item>
+            <span class="step-num">01</span>
+            <h3>Upload PDF Resumes</h3>
+            <p class="text-sm text-muted">Upload one or multiple candidate PDFs. Files are validated, hashed, and safely parsed with PyMuPDF.</p>
+          </div>
+          <div class="step-card" data-reveal-item>
+            <span class="step-num">02</span>
+            <h3>Define Job Requirements</h3>
+            <p class="text-sm text-muted">Create job profiles specifying required skills, preferred skills, minimum experience, and location.</p>
+          </div>
+          <div class="step-card" data-reveal-item>
+            <span class="step-num">03</span>
+            <h3>Run ML Matching</h3>
+            <p class="text-sm text-muted">Compute TF-IDF cosine similarity alongside required and preferred skill coverage scores on the backend.</p>
+          </div>
+          <div class="step-card" data-reveal-item>
+            <span class="step-num">04</span>
+            <h3>Review &amp; Export Reports</h3>
+            <p class="text-sm text-muted">Inspect ranked candidates, verify skill evidence, and export PDF reports for hiring teams.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Technology Stack & Benefits / About -->
+    <section id="about" class="section-block alt">
+      <div class="container">
+        <div class="section-head">
+          <span class="section-kicker">Architecture &amp; Ethics</span>
+          <h2>Architecture, Technology Stack &amp; Responsible Hiring</h2>
+          <p>HireSphere is built as a decision-support assistant. It never uses protected attributes and never automatically accepts or rejects applicants.</p>
+        </div>
+        <div class="tech-grid" data-reveal-group>
+          <div class="tech-pill-card" data-reveal-item>
+            <h4>FastAPI &amp; SQLAlchemy</h4>
+            <p>Modular REST APIs with JWT authentication, Argon2 password hashing, and strict user-level data isolation.</p>
+          </div>
+          <div class="tech-pill-card" data-reveal-item>
+            <h4>Scikit-learn &amp; NLTK</h4>
+            <p>Deterministic TF-IDF vectorization, cosine similarity, and technical-term-aware NLP preprocessing.</p>
+          </div>
+          <div class="tech-pill-card" data-reveal-item>
+            <h4>PyMuPDF &amp; ReportLab</h4>
+            <p>High-accuracy PDF text extraction with untrusted-input guards and clean downloadable PDF reports.</p>
+          </div>
+          <div class="tech-pill-card" data-reveal-item>
+            <h4>Fairness by Design</h4>
+            <p>Scores are transparent matching indicators—no demographic, age, gender, or photo signals are ever evaluated.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Footer -->
+  <footer class="landing-footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div>
+          <div class="brand-logo" style="margin-bottom:10px;">
+            <span class="brand-mark">HS</span>
+            <span>HireSphere</span>
+          </div>
+          <p class="text-sm" style="max-width:360px;">
+            Smart Candidate Matching &amp; Explainable AI Resume Analytics built for transparent, human-centered recruitment workflows.
+          </p>
+        </div>
+        <div class="footer-links-cols">
+          <div>
+            <h4 style="color:var(--text-main);margin-bottom:10px;font-size:0.9rem;">Platform</h4>
+            <div style="display:flex;flex-direction:column;gap:6px;font-size:0.85rem;">
+              <a href="#features">Capabilities</a>
+              <a href="#how-it-works">Pipeline</a>
+              <a href="#about">Architecture</a>
+            </div>
+          </div>
+          <div>
+            <h4 style="color:var(--text-main);margin-bottom:10px;font-size:0.9rem;">Workspace</h4>
+            <div style="display:flex;flex-direction:column;gap:6px;font-size:0.85rem;">
+              <a href="pages/login.html">Recruiter Login</a>
+              <a href="pages/register.html">Create Account</a>
+              <a href="pages/dashboard.html">Dashboard</a>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <span>HireSphere Recruitment Decision-Support Platform</span>
+        <span>Designed for explainable, bias-aware candidate evaluation.</span>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    window.addEventListener("DOMContentLoaded", () => {
+      if (window.lucide) window.lucide.createIcons();
+    });
+  </script>
+</body>
+</html>
