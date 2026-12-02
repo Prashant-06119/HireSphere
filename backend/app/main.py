@@ -8,7 +8,7 @@ from fastapi.middleware.cors import CORSMiddleware
 from fastapi.responses import FileResponse
 from fastapi.staticfiles import StaticFiles
 
-from app.config import PROJECT_ROOT, get_settings
+from app.config import BACKEND_DIR, PROJECT_ROOT, get_settings
 from app.database import init_db
 from app.routes import analytics, auth, jobs, matching, reports, resumes
 
@@ -51,8 +51,10 @@ def create_app() -> FastAPI:
     def health_check():
         return {"status": "ok", "app": settings.APP_NAME}
 
-    # Serve frontend static files seamlessly from the same origin when running uvicorn
-    frontend_dir = PROJECT_ROOT / "frontend"
+    # Serve frontend static files seamlessly from the same origin when running uvicorn or Vercel
+    frontend_dir = BACKEND_DIR / "frontend"
+    if not frontend_dir.is_dir():
+        frontend_dir = PROJECT_ROOT / "frontend"
     if frontend_dir.is_dir():
         @app.get("/", include_in_schema=False)
         def serve_index():
